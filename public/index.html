@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management - Premium Dashboard</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Gradient -->
+    <div class="gradient-bg"></div>
+    
+    <!-- Main Container -->
+    <div class="container-fluid">
+        <div class="row justify-content-center min-vh-100 align-items-start py-4">
+            <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+                
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <h1 class="display-5 fw-bold gradient-text mb-2">
+                        <i class="bi bi-people-fill me-2"></i>
+                        Customer Management
+                    </h1>
+                    <p class="lead text-muted">Manage your customers with style</p>
+                </div>
+
+                <!-- Main Card -->
+                <div class="card premium-card shadow-lg">
+                    <div class="card-header premium-header">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-person-plus me-2"></i>
+                            Add New Customer
+                        </h3>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        <!-- Customer Form -->
+                        <form id="customerForm" class="mb-4">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="customerName" class="form-label fw-medium">
+                                        <i class="bi bi-person me-1"></i>
+                                        Full Name
+                                    </label>
+                                    <input type="text" class="form-control premium-input" id="customerName" 
+                                           placeholder="Enter full name" required>
+                                    <div class="invalid-feedback">Please provide a valid name.</div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label for="customerEmail" class="form-label fw-medium">
+                                        <i class="bi bi-envelope me-1"></i>
+                                        Email Address
+                                    </label>
+                                    <input type="email" class="form-control premium-input" id="customerEmail" 
+                                           placeholder="Enter email address" required>
+                                    <div class="invalid-feedback">Please provide a valid email.</div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label for="customerPhone" class="form-label fw-medium">
+                                        <i class="bi bi-telephone me-1"></i>
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" class="form-control premium-input" id="customerPhone" 
+                                           placeholder="Enter phone number" required>
+                                    <div class="invalid-feedback">Please provide a valid phone number.</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Form Actions -->
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn premium-btn-primary flex-fill" id="submitBtn">
+                                    <i class="bi bi-plus-circle me-2"></i>
+                                    <span class="btn-text">Add Customer</span>
+                                </button>
+                                <button type="reset" class="btn premium-btn-secondary" id="resetBtn">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>
+                                    Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Customer List Card -->
+                <div class="card premium-card shadow-lg mt-4">
+                    <div class="card-header premium-header d-flex justify-content-between align-items-center">
+                        <h3 class="card-title mb-0">
+                            <i class="bi bi-list-ul me-2"></i>
+                            Customer List
+                        </h3>
+                        <span class="badge premium-badge" id="customerCount">0 customers</span>
+                    </div>
+                    
+                    <div class="card-body p-0">
+                        <!-- Loading Spinner -->
+                        <div id="loadingSpinner" class="text-center py-5 d-none">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-3 text-muted">Loading customers...</p>
+                        </div>
+                        
+                        <!-- Empty State -->
+                        <div id="emptyState" class="text-center py-5">
+                            <div class="empty-state-icon mb-3">
+                                <i class="bi bi-people display-1 text-muted"></i>
+                            </div>
+                            <h4 class="text-muted mb-2">No customers yet</h4>
+                            <p class="text-muted mb-0">Add your first customer to get started! 🚀</p>
+                        </div>
+                        
+                        <!-- Customer List -->
+                        <div id="customerList" class="list-group list-group-flush">
+                            <!-- Customers will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Customer Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content premium-modal">
+                <div class="modal-header premium-header">
+                    <h5 class="modal-title" id="editModalLabel">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Edit Customer
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editCustomerId">
+                        
+                        <div class="mb-3">
+                            <label for="editName" class="form-label fw-medium">
+                                <i class="bi bi-person me-1"></i>
+                                Full Name
+                            </label>
+                            <input type="text" class="form-control premium-input" id="editName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="editEmail" class="form-label fw-medium">
+                                <i class="bi bi-envelope me-1"></i>
+                                Email Address
+                            </label>
+                            <input type="email" class="form-control premium-input" id="editEmail" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="editPhone" class="form-label fw-medium">
+                                <i class="bi bi-telephone me-1"></i>
+                                Phone Number
+                            </label>
+                            <input type="tel" class="form-control premium-input" id="editPhone" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn premium-btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn premium-btn-primary" id="saveChangesBtn">
+                        <i class="bi bi-check-circle me-2"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content premium-modal">
+                <div class="modal-header premium-header-danger">
+                    <h5 class="modal-title text-white" id="deleteModalLabel">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Confirm Deletion
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center">
+                        <i class="bi bi-trash display-4 text-danger mb-3"></i>
+                        <h5>Are you sure?</h5>
+                        <p class="text-muted mb-0">
+                            This action cannot be undone. The customer "<span id="deleteCustomerName" class="fw-bold"></span>" 
+                            will be permanently removed.
+                        </p>
+                    </div>
+                    <input type="hidden" id="deleteCustomerId">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn premium-btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-2"></i>
+                        Cancel
+                    </button>
+                    <button type="button" class="btn premium-btn-danger" id="confirmDeleteBtn">
+                        <i class="bi bi-trash me-2"></i>
+                        Delete Customer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer">
+        <!-- Toasts will be dynamically inserted here -->
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
